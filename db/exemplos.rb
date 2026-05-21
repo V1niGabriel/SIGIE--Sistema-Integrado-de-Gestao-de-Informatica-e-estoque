@@ -10,7 +10,7 @@ abort "⚠️  Execute 'rails db:seed' antes (usuário admin não encontrado)." 
 cargo_vendedor      = Cargo.find_by!(titulo: "Vendedor")
 cargo_gestor_vendas = Cargo.find_by!(titulo: "Gestor de Vendas")
 cargo_comprador     = Cargo.find_by!(titulo: "Gestor de Compras")
-cargo_almoxarife    = Cargo.find_by!(titulo: "Almoxarife")
+cargo_almoxarife    = Cargo.find_by!(titulo: "Auditor de Estoque")
 cargo_gerente       = Cargo.find_by!(titulo: "Gerente")
 puts "  ✓ Cargos encontrados"
 
