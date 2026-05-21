@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["itemsBody", "total", "rowTemplate", "novoItemModal", "novoItemForm", "novoItemFeedback"]
+  static targets = ["itemsBody", "total", "rowTemplate", "novoItemModal", "novoItemForm", "novoItemFeedback", "novoItemFornecedorId", "novoItemFornecedorNome"]
   static values = { items: Array }
 
   connect() {
@@ -115,9 +115,23 @@ export default class extends Controller {
   // ---- Modal Novo Produto ----
 
   openNovoItemModal() {
+    const fornecedorSelect = this.element.querySelector("select[name='compra[fornecedor_id]']")
+    const selectedOption = fornecedorSelect?.options[fornecedorSelect.selectedIndex]
+    const fornecedorId = selectedOption?.value || ""
+
+    if (!fornecedorId) {
+      alert("Selecione um fornecedor antes de adicionar um novo produto.")
+      return
+    }
+
+    this.novoItemFornecedorIdTarget.value = fornecedorId
+    this.novoItemFornecedorNomeTarget.textContent = selectedOption.text
+
     this.novoItemModalTarget.style.display = "flex"
     this.novoItemFeedbackTarget.textContent = ""
     this.novoItemFormTarget.reset()
+
+    this.novoItemFornecedorIdTarget.value = fornecedorId
   }
 
   closeNovoItemModal() {
@@ -128,51 +142,85 @@ export default class extends Controller {
     if (event.target === this.novoItemModalTarget) this.closeNovoItemModal()
   }
 
-  async submitNovoItem(event) {
+  submitNovoItem(event) {
     event.preventDefault()
     const form = this.novoItemFormTarget
     const feedback = this.novoItemFeedbackTarget
-    const btn = form.querySelector("button[type=submit]")
 
-    btn.disabled = true
-    btn.textContent = "Salvando..."
-    feedback.textContent = ""
+    const descricao = form.querySelector("[name='item[descricao]']").value.trim()
+    const precoCusto = parseFloat(form.querySelector("[name='item[preco_custo]']").value)
 
-    try {
-      const resp = await fetch(form.action, {
-        method: "POST",
-        headers: { "Accept": "application/json", "X-CSRF-Token": document.querySelector("meta[name=csrf-token]").content },
-        body: new FormData(form)
-      })
-
-      const data = await resp.json()
-
-      if (resp.ok) {
-        this.itemsValue = [...this.itemsValue, { id: data.id, descricao: data.descricao, preco_custo: data.preco_custo, estoque: data.quantidade_estoque }]
-        this.closeNovoItemModal()
-        // Adiciona o novo item automaticamente ao carrinho
-        this.addItem()
-        const lastRow = this.itemsBodyTarget.lastElementChild
-        const searchInput = lastRow.querySelector(".item-search-input")
-        const hiddenInput = lastRow.querySelector("input[name*='item_id']")
-        const priceInput = lastRow.querySelector("input[name*='preco_unitario']")
-        lastRow.querySelector(".item-dropdown").style.display = "none"
-        searchInput.value = data.descricao
-        hiddenInput.value = data.id
-        priceInput.value = parseFloat(data.preco_custo).toFixed(2)
-        this.recalcRow(lastRow)
-      } else {
-        const msgs = Object.values(data).flat()
-        feedback.textContent = msgs.join(", ")
-        feedback.style.color = "#ef4444"
-      }
-    } catch {
-      feedback.textContent = "Erro de conexão. Tente novamente."
+    if (!this.novoItemFornecedorIdTarget.value) {
+      feedback.textContent = "Selecione um fornecedor na compra antes de adicionar um novo produto."
       feedback.style.color = "#ef4444"
-    } finally {
-      btn.disabled = false
-      btn.textContent = "Salvar Produto"
+      return
     }
+    if (!descricao) {
+      feedback.textContent = "Descrição é obrigatória."
+      feedback.style.color = "#ef4444"
+      return
+    }
+    if (!precoCusto || precoCusto <= 0) {
+      feedback.textContent = "Preço de custo deve ser maior que zero."
+      feedback.style.color = "#ef4444"
+      return
+    }
+
+    const itemData = {
+      descricao,
+      categoria_id:  form.querySelector("[name='item[categoria_id]']").value,
+      fabricante_id: form.querySelector("[name='item[fabricante_id]']").value,
+      fornecedor_id: form.querySelector("[name='item[fornecedor_id]']").value,
+      ncm:           form.querySelector("[name='item[ncm]']").value,
+      preco_custo:   precoCusto,
+      preco_venda:   parseFloat(form.querySelector("[name='item[preco_venda]']").value) || precoCusto,
+    }
+
+    this.addNewItemToCart(itemData)
+    this.closeNovoItemModal()
+  }
+
+  addNewItemToCart(itemData) {
+    const index = Date.now()
+    const prefix = `compra[itens_compra_attributes][${index}]`
+    const itemPrefix = `${prefix}[item_attributes]`
+
+    const row = document.createElement("tr")
+    row.className = "cart-row"
+    row.innerHTML = `
+      <td class="cart-col-search">
+        ${this.#hiddenField(`${itemPrefix}[descricao]`, itemData.descricao)}
+        ${this.#hiddenField(`${itemPrefix}[categoria_id]`, itemData.categoria_id)}
+        ${this.#hiddenField(`${itemPrefix}[fabricante_id]`, itemData.fabricante_id)}
+        ${this.#hiddenField(`${itemPrefix}[fornecedor_id]`, itemData.fornecedor_id)}
+        ${this.#hiddenField(`${itemPrefix}[ncm]`, itemData.ncm)}
+        ${this.#hiddenField(`${itemPrefix}[preco_custo]`, itemData.preco_custo)}
+        ${this.#hiddenField(`${itemPrefix}[preco_venda]`, itemData.preco_venda)}
+        ${this.#hiddenField(`${itemPrefix}[quantidade_estoque]`, "0")}
+        <span class="form-input cart-select" style="display:flex;align-items:center;background:#f9fafb;cursor:default;">
+          ${itemData.descricao} <em style="margin-left:8px;font-size:0.75rem;color:#6b7280;">(novo produto)</em>
+        </span>
+      </td>
+      <td>
+        <input type="number" name="${prefix}[quantidade]" value="1" min="1"
+               class="form-input cart-input"
+               data-action="input->compra#updateSubtotal" />
+      </td>
+      <td>
+        <input type="number" name="${prefix}[preco_unitario]" value="${itemData.preco_custo.toFixed(2)}"
+               step="0.01" min="0" class="form-input cart-input cart-price" readonly />
+      </td>
+      <td class="cart-subtotal">R$ 0,00</td>
+      <td class="cart-col-action">
+        <button type="button" class="btn-remove-item" data-action="click->compra#removeItem" title="Remover">✕</button>
+      </td>
+    `
+    this.itemsBodyTarget.appendChild(row)
+    this.recalcRow(row)
+  }
+
+  #hiddenField(name, value) {
+    return `<input type="hidden" name="${name}" value="${value ?? ""}">`
   }
 
   // ---- Helpers ----

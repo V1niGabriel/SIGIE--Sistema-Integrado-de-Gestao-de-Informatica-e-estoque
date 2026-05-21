@@ -4,16 +4,10 @@ class ComprasController < ApplicationController
   before_action :load_collections, only: %i[ new edit create update ]
 
   # Bloqueia a página de listagem se não puder visualizar
-  before_action -> { verificar_permissao(:visualizar_clientes) }, only: [:index, :show]
-  
-  # Bloqueia a criação se não puder criar
-  before_action -> { verificar_permissao(:criar_clientes) }, only: [:new, :create]
-  
-  # Bloqueia a edição se não puder editar
-  before_action -> { verificar_permissao(:editar_clientes) }, only: [:edit, :update]
-  
-  # Bloqueia a exclusão
-  before_action -> { verificar_permissao(:excluir_clientes) }, only: [:destroy]
+  before_action -> { verificar_permissao(:visualizar_compras) }, only: [:index, :show]
+  before_action -> { verificar_permissao(:criar_compras) },     only: [:new, :create]
+  before_action -> { verificar_permissao(:editar_compras) },    only: [:edit, :update]
+  before_action -> { verificar_permissao(:excluir_compras) },   only: [:destroy]
 
   def index
     @compras = Compra.includes(:fornecedor, itens_compra: :item).order(created_at: :desc)
@@ -86,7 +80,11 @@ class ComprasController < ApplicationController
   def compra_params
     params.require(:compra).permit(
       :fornecedor_id, :data_vencimento, :status,
-      itens_compra_attributes: [ :id, :item_id, :quantidade, :preco_unitario, :_destroy ]
+      itens_compra_attributes: [
+        :id, :item_id, :quantidade, :preco_unitario, :_destroy,
+        item_attributes: [ :descricao, :categoria_id, :fabricante_id, :fornecedor_id, :ncm,
+                           :preco_custo, :preco_venda, :quantidade_estoque ]
+      ]
     )
   end
 

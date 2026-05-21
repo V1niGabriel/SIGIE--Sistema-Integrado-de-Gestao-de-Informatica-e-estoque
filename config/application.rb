@@ -26,5 +26,6 @@ module SigieSistemaIntegradoDeGestaoDeInformaticaEEstoque
     # Define o idioma padrão como português do Brasil
     config.i18n.default_locale = :"pt-BR"
     config.time_zone = "Brasilia"
+    config.exceptions_app = self.routes
   end
 end

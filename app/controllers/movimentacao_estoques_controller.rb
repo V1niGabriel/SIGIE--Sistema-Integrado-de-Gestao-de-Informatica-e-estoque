@@ -3,10 +3,8 @@ class MovimentacaoEstoquesController < ApplicationController
   before_action :set_movimentacao, only: %i[ show ]
 
   # Bloqueia a página de listagem se não puder visualizar
-  before_action -> { verificar_permissao(:visualizar_clientes) }, only: [:index, :show]
-  
-  # Bloqueia a criação se não puder criar
-  before_action -> { verificar_permissao(:criar_clientes) }, only: [:new, :create]
+  before_action -> { verificar_permissao(:visualizar_movimentacoes) }, only: [:index, :show]
+  before_action -> { verificar_permissao(:criar_movimentacoes) },     only: [:new, :create]
 
   def index
     @movimentacoes = MovimentacaoEstoque

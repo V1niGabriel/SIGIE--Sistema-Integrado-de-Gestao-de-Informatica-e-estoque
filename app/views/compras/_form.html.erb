@@ -160,10 +160,8 @@
     <div class="modal-body">
       <p data-compra-target="novoItemFeedback" style="font-size: 0.875rem; min-height: 1.2em;"></p>
 
-      <form action="<%= itens_path %>" method="post"
-            data-compra-target="novoItemForm"
+      <form data-compra-target="novoItemForm"
             data-action="submit->compra#submitNovoItem">
-        <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
 
         <div class="form-grid full" style="margin-bottom: 16px;">
           <div>
@@ -195,12 +193,8 @@
 
           <div>
             <label class="form-label">Fornecedor</label>
-            <select name="item[fornecedor_id]" class="form-input" required>
-              <option value="">Selecione...</option>
-              <% @fornecedores.each do |f| %>
-                <option value="<%= f.id %>"><%= f.nome %></option>
-              <% end %>
-            </select>
+            <input type="hidden" name="item[fornecedor_id]" data-compra-target="novoItemFornecedorId">
+            <p class="form-input" style="background:#f9fafb;cursor:default;margin:0;" data-compra-target="novoItemFornecedorNome"></p>
           </div>
 
           <div>
@@ -218,10 +212,6 @@
             <input type="number" name="item[preco_venda]" class="form-input" step="0.01" min="0" required>
           </div>
 
-          <div>
-            <label class="form-label">Qtd. Inicial em Estoque</label>
-            <input type="number" name="item[quantidade_estoque]" class="form-input" min="0" value="0" required>
-          </div>
         </div>
 
         <div style="display: flex; justify-content: flex-end; gap: 10px;">

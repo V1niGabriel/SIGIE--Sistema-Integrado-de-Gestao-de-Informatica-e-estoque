@@ -75,7 +75,7 @@ criar_cargo(
 # ── Almoxarife ────────────────────────────────────────────────────────────────
 # Controla estoque físico e movimentações
 criar_cargo(
-  titulo: "Almoxarife",
+  titulo: "Auditor de Estoque",
   descricao: "Controle do estoque físico e movimentações de entrada e saída",
   salario_base: 2200.00,
   permissoes: {
@@ -104,7 +104,7 @@ criar_cargo(
     visualizar_fabricantes:  true,
     visualizar_categorias:   true,
     visualizar_movimentacoes: true,
-    visualizar_funcionarios: true,
+    visualizar_funcionarios: true, criar_funcionarios: true, editar_funcionarios: true, excluir_funcionarios: true,
     visualizar_cargos:       true,
     editar_empresa:          true, visualizar_empresa: true,
   }

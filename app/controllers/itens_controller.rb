@@ -3,16 +3,10 @@ class ItensController < ApplicationController
   before_action :set_item, only: %i[ show edit update destroy ]
 
   # Bloqueia a página de listagem se não puder visualizar
-  before_action -> { verificar_permissao(:visualizar_clientes) }, only: [:index, :show]
-  
-  # Bloqueia a criação se não puder criar
-  before_action -> { verificar_permissao(:criar_clientes) }, only: [:new, :create]
-  
-  # Bloqueia a edição se não puder editar
-  before_action -> { verificar_permissao(:editar_clientes) }, only: [:edit, :update]
-  
-  # Bloqueia a exclusão
-  before_action -> { verificar_permissao(:excluir_clientes) }, only: [:destroy]
+  before_action -> { verificar_permissao(:visualizar_itens) }, only: [:index, :show]
+  before_action -> { verificar_permissao(:criar_itens) },     only: [:new, :create]
+  before_action -> { verificar_permissao(:editar_itens) },    only: [:edit, :update]
+  before_action -> { verificar_permissao(:excluir_itens) },   only: [:destroy]
 
   # GET /itens or /itens.json
   def index
