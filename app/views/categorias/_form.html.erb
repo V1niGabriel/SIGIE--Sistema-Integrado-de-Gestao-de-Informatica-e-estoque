@@ -13,7 +13,7 @@
   <div class="form-grid full">
     <div>
       <%= form.label :nome_categoria, "Nome da Categoria", class: "form-label" %>
-      <%= form.text_field :nome_categoria, class: "form-input", placeholder: "Ex: Placas de Vídeo", required: true %>
+      <%= form.text_field :nome_categoria, class: "form-input",  placeholder: "Ex: Placas de Vídeo", required: true, pattern: ".*\\S+.*", title: "O nome não pode conter apenas espaços em branco" %>
     </div>
   </div>
 

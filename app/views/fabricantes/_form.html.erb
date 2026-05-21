@@ -13,7 +13,7 @@
   <div class="form-grid full">
     <div>
       <%= form.label :nome_marca, "Nome da Marca / Fabricante", class: "form-label" %>
-      <%= form.text_field :nome_marca, class: "form-input", placeholder: "Ex: Samsung", required: true %>
+      <%= form.text_field :nome_marca, class: "form-input", placeholder: "Ex: Samsung", required: true, pattern: ".*\\S+.*", title: "O nome não pode conter apenas espaços em branco" %>
     </div>
   </div>
 

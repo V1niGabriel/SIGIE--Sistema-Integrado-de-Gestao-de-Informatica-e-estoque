@@ -47,7 +47,7 @@
         <%= form.email_field :email, class: "form-input", placeholder: "exemplo@sigie.com", required: true %>
       </div>
 
-      <!-- AQUI ESTÁ A MÁGICA DO CARGO -->
+      <!-- CARGO -->
       <div>
         <%= form.label :cargo_id, "Cargo / Nível de Permissão", class: "form-label" %>
         <%# O collection_select busca todos os Cargos no banco e mostra o 'titulo' para o usuário escolher %>
@@ -56,7 +56,7 @@
       
       <!-- CAMPOS DE SENHA DO DEVISE -->
       <div>
-        <%= form.label :password, funcionario.new_record? ? "Senha Provisória" : "Nova Senha (deixe em branco para não alterar)", class: "form-label" %>
+        <%= form.label :password, funcionario.new_record? ? "Senha" : "Nova Senha (deixe em branco para não alterar)", class: "form-label" %>
         <%= form.password_field :password, class: "form-input", placeholder: "Mínimo de 6 caracteres", required: funcionario.new_record? %>
       </div>
 
