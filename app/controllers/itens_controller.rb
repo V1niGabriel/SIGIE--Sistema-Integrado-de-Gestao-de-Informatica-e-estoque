@@ -18,7 +18,7 @@ class ItensController < ApplicationController
   def index
     #@itens = Item.all
     # O .includes puxa os dados relacionados de uma só vez, deixando a tela super rápida
-    @itens = Item.includes(:categoria, :fabricante, :fornecedor).order(:descricao)
+    @itens = Item.includes(:categoria, :fabricante, :fornecedor).order("LOWER(descricao) ASC")
   end
 
   # GET /itens/1 or /itens/1.json
