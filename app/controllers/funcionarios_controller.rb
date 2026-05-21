@@ -16,7 +16,8 @@ class FuncionariosController < ApplicationController
 
   # GET /funcionarios or /funcionarios.json
   def index
-    @funcionarios = Funcionario.all
+    # O 'includes' diz ao banco para buscar todos os cargos de uma vez só!
+    @funcionarios = Funcionario.includes(:cargo).all
   end
 
   # GET /funcionarios/1 or /funcionarios/1.json

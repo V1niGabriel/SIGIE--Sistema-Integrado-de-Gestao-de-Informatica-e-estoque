@@ -27,7 +27,11 @@
           <tr>
             <td><strong><%= funcionario.nome %></strong><br><small style="color: #6b7280;"><%= funcionario.email %></small></td>
             <td><%= funcionario.cpf %></td>
-            <td><%= funcionario.cargo_id %></td>
+            <td>
+              <span class="data-cargo">
+                <%= funcionario.cargo&.titulo || "Sem cargo" %>
+              </span>
+            </td>
             <td><%= funcionario.telefone %></td>
             <td><%= funcionario.data_admissao&.strftime("%d/%m/%Y") %></td>
             <td class="action-links" style="text-align: center;">
