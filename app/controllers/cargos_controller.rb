@@ -3,16 +3,16 @@ class CargosController < ApplicationController
   before_action :set_cargo, only: %i[ show edit update destroy ]
   
   # Bloqueia a página de listagem se não puder visualizar
-  before_action -> { verificar_permissao(:visualizar_clientes) }, only: [:index, :show]
+  before_action -> { verificar_permissao(:visualizar_cargos) }, only: [:index, :show]
   
   # Bloqueia a criação se não puder criar
-  before_action -> { verificar_permissao(:criar_clientes) }, only: [:new, :create]
+  before_action -> { verificar_permissao(:criar_cargos) }, only: [:new, :create]
   
   # Bloqueia a edição se não puder editar
-  before_action -> { verificar_permissao(:editar_clientes) }, only: [:edit, :update]
+  before_action -> { verificar_permissao(:editar_cargos) }, only: [:edit, :update]
   
   # Bloqueia a exclusão
-  before_action -> { verificar_permissao(:excluir_clientes) }, only: [:destroy]
+  before_action -> { verificar_permissao(:excluir_cargos) }, only: [:destroy]
 
   # GET /cargos or /cargos.json
   def index
@@ -62,11 +62,19 @@ class CargosController < ApplicationController
 
   # DELETE /cargos/1 or /cargos/1.json
   def destroy
-    @cargo.destroy!
-
     respond_to do |format|
-      format.html { redirect_to cargos_path, notice: "Cargo was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
+      if @cargo.destroy
+        format.html { redirect_to cargos_path, notice: "Cargo excluído com sucesso.", status: :see_other }
+        format.json { head :no_content }
+      else
+        # O status: :see_other força o Turbo a renderizar o alerta perfeitamente na listagem
+        format.html { 
+          redirect_to cargos_path, 
+          alert: "Este cargo ainda está vinculado a um ou mais funcionários. Para excluir o cargo, você precisa desvincular ou apagar os funcionários antes.", 
+          status: :see_other 
+        }
+        format.json { render json: @cargo.errors, status: :unprocessable_entity }
+      end
     end
   end
 

@@ -1,9 +1,23 @@
 <div class="dashboard-container">
+
+<div class="dashboard-container">
   
   <div class="page-header">
     <h1 class="page-title">Cargos e Permissões</h1>
     <%= link_to "+ Adicionar Novo Cargo", new_cargo_path, class: "btn-primary" %>
   </div>
+
+  <% if notice.present? %>
+    <div style="color: #065f46; background-color: #d1fae5; padding: 15px; border-radius: 8px; border: 1px solid #34d399; margin-bottom: 20px;">
+      <%= notice %>
+    </div>
+  <% end %>
+
+  <% if alert.present? %>
+    <div style="color: #991b1b; background-color: #fee2e2; padding: 15px; border-radius: 8px; border: 1px solid #fca5a5; margin-bottom: 20px;">
+      <%= alert %>
+    </div>
+  <% end %>
 
   <div class="card">
     <table class="data-table">
@@ -48,7 +62,7 @@
               <td class="action-links">
                 <%= link_to "Editar", edit_cargo_path(cargo) %>
                 <% unless cargo.titulo.downcase == "admin" || cargo.titulo.downcase == "administrador" %>
-                  <%= link_to "Excluir", cargo, method: :delete, data: { turbo_confirm: "Excluir este cargo?" }, class: "delete" %>
+                  <%= link_to "Excluir", cargo, data: { turbo_method: :delete, turbo_confirm: "Excluir este cargo?" }, class: "delete" %>
                 <% end %>
               </td>
             </tr>
