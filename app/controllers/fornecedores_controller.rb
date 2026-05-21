@@ -16,7 +16,7 @@ class FornecedoresController < ApplicationController
 
   # GET /fornecedores or /fornecedores.json
   def index
-    @fornecedores = Fornecedor.all
+    @fornecedores = Fornecedor.order(:nome)
   end
 
   # GET /fornecedores/1 or /fornecedores/1.json

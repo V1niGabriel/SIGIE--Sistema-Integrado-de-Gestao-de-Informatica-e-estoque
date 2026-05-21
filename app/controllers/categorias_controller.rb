@@ -16,7 +16,7 @@ class CategoriasController < ApplicationController
 
   # GET /categorias or /categorias.json
   def index
-    @categorias = Categoria.all
+    @categorias = Categoria.order(:nome_categoria)
   end
 
   # GET /categorias/1 or /categorias/1.json

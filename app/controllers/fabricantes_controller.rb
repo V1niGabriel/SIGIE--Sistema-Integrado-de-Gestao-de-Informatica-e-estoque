@@ -16,7 +16,7 @@ class FabricantesController < ApplicationController
 
   # GET /fabricantes or /fabricantes.json
   def index
-    @fabricantes = Fabricante.all
+    @fabricantes = Fabricante.order(:nome_marca)
   end
 
   # GET /fabricantes/1 or /fabricantes/1.json
