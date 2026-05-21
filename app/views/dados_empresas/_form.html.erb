@@ -15,65 +15,79 @@
     <div class="form-grid" style="margin-bottom: 30px;">
       <div>
         <%= form.label :razao_social, "Razão Social", class: "form-label" %>
-        <%= form.text_field :razao_social, class: "form-input" %>
+        <%= form.text_field :razao_social, class: "form-input", placeholder: "Nome oficial da empresa", required: true, maxlength: 150 %>
       </div>
 
       <div>
-        <%= form.label :cnpj, "CNPJ", class: "form-label" %>
-        <%= form.text_field :cnpj, class: "form-input" %>
+        <%= form.label :cnpj, "CNPJ (Apenas números)", class: "form-label" %>
+        <%= form.text_field :cnpj, class: "form-input", placeholder: "Ex: 12345678000199", required: true, maxlength: 14 %>
       </div>
 
       <div>
         <%= form.label :ie, "Inscrição Estadual (IE)", class: "form-label" %>
-        <%= form.text_field :ie, class: "form-input" %>
+        <%= form.text_field :ie, class: "form-input", placeholder: "Apenas números (se houver)", maxlength: 15 %>
       </div>
 
       <div>
         <%= form.label :im, "Inscrição Municipal (IM)", class: "form-label" %>
-        <%= form.text_field :im, class: "form-input" %>
+        <%= form.text_field :im, class: "form-input", placeholder: "Apenas números (se houver)", maxlength: 15 %>
       </div>
 
       <div>
         <%= form.label :regime_tributario, "Regime Tributário", class: "form-label" %>
-        <%= form.number_field :regime_tributario, class: "form-input" %>
+        <%= form.select :regime_tributario, 
+              options_for_select([
+                ['1 - Simples Nacional', 1], 
+                ['2 - Lucro Presumido', 2], 
+                ['3 - Lucro Real', 3]
+              ], dados_empresa.regime_tributario), 
+              { prompt: "Selecione o regime..." }, 
+              class: "form-input", required: true %>
       </div>
     </div>
 
     <div class="form-section-title">Endereço</div>
     <div class="form-grid">
       <div>
-        <%= form.label :cep, "CEP", class: "form-label" %>
-        <%= form.text_field :cep, class: "form-input" %>
+        <%= form.label :cep, "CEP (Apenas números)", class: "form-label" %>
+        <%= form.text_field :cep, class: "form-input", placeholder: "Ex: 48110000", maxlength: 8, required: true %>
       </div>
 
       <div>
         <%= form.label :rua, "Rua", class: "form-label" %>
-        <%= form.text_field :rua, class: "form-input" %>
+        <%= form.text_field :rua, class: "form-input", required: true, maxlength: 100 %>
       </div>
 
       <div>
         <%= form.label :numero, "Número", class: "form-label" %>
-        <%= form.number_field :numero, class: "form-input" %>
+        <%= form.text_field :numero, class: "form-input", placeholder: "Ex: 123 ou S/N", required: true, maxlength: 20 %>
       </div>
 
       <div>
         <%= form.label :complemento, "Complemento", class: "form-label" %>
-        <%= form.text_field :complemento, class: "form-input" %>
+        <%= form.text_field :complemento, class: "form-input", placeholder: "Sala, Galpão, etc.", maxlength: 50 %>
       </div>
 
       <div>
         <%= form.label :bairro, "Bairro", class: "form-label" %>
-        <%= form.text_field :bairro, class: "form-input" %>
+        <%= form.text_field :bairro, class: "form-input", required: true, maxlength: 50 %>
       </div>
 
       <div>
         <%= form.label :cidade, "Cidade", class: "form-label" %>
-        <%= form.text_field :cidade, class: "form-input" %>
+        <%= form.text_field :cidade, class: "form-input", placeholder: "Ex: Catu", required: true, maxlength: 50 %>
       </div>
 
       <div>
         <%= form.label :estado, "Estado (UF)", class: "form-label" %>
-        <%= form.text_field :estado, class: "form-input" %>
+        <%= form.select :estado, 
+              options_for_select([
+                'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 
+                'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 
+                'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'
+              ], dados_empresa.estado || 'BA'), 
+              { prompt: "UF" }, 
+              class: "form-input", required: true %>
       </div>
     </div>
 

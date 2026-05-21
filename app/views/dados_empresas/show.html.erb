@@ -4,7 +4,7 @@
     <div style="display: flex; gap: 10px;">
       <%= link_to "Voltar", dados_empresas_path, class: "btn-secondary" %>
       <%= link_to "Editar", edit_dados_empresa_path(@dados_empresa), class: "btn-primary" %>
-      <%= button_to "Excluir", @dados_empresa, method: :delete, class: "btn-danger", form: { style: "display: inline-block;" } %>
+      <%= link_to "Excluir", @dados_empresa, data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja excluir os dados desta empresa?" }, class: "btn-danger" %>
     </div>
   </div>
 
