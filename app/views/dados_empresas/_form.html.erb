@@ -20,7 +20,7 @@
 
       <div>
         <%= form.label :cnpj, "CNPJ (Apenas números)", class: "form-label" %>
-        <%= form.text_field :cnpj, class: "form-input", placeholder: "Ex: 12345678000199", required: true, maxlength: 14 %>
+        <%= form.text_field :cnpj, class: "form-input", placeholder: "Ex: 12345678000199", required: true, data: { controller: "mask", action: "input->mask#cnpj"} %>
       </div>
 
       <div>

@@ -10,4 +10,10 @@ class Funcionario < ApplicationRecord
 
   # 2. Bloqueia o salvamento se qualquer um deles estiver vazio
   validates :nome, :cpf, :telefone, presence: true
+
+  # 3. Exige que o telefone contenha APENAS números do começo ao fim
+  validates :telefone, format: { 
+    with: /\A[0-9]+\z/, 
+    message: "deve conter apenas números (sem espaços ou traços)" 
+  }
 end

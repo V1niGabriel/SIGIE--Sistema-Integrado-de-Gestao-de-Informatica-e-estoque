@@ -20,7 +20,7 @@
   <div class="form-grid">
     <div>
       <%= form.label :cnpj, "CNPJ (Apenas números)", class: "form-label" %>
-      <%= form.text_field :cnpj, class: "form-input", placeholder: "Ex: 12345678000190", maxlength: 14, required: true %>
+      <%= form.text_field :cnpj, class: "form-input", placeholder: "Ex: 12345678000190", required: true, data: { controller: "mask", action: "input->mask#cnpj" } %>
     </div>
 
     <div>
@@ -30,7 +30,7 @@
 
     <div>
       <%= form.label :telefone, "Telefone / WhatsApp", class: "form-label" %>
-      <%= form.text_field :telefone, class: "form-input", placeholder: "Ex: 11988887777", maxlength: 11, required: true %>
+      <%= form.text_field :telefone, class: "form-input",  inputmode: "numeric", pattern: "[0-9]*", placeholder: "Ex: 11988887777", maxlength: 11, required: true, oninput: "this.value = this.value.replace(/[^0-9]/g, '');" %>
     </div>
   </div>
 
