@@ -72,7 +72,7 @@ criar_cargo(
   }
 )
 
-# ── Almoxarife ────────────────────────────────────────────────────────────────
+# ── Almoxarifado ────────────────────────────────────────────────────────────────
 # Controla estoque físico e movimentações
 criar_cargo(
   titulo: "Auditor de Estoque",

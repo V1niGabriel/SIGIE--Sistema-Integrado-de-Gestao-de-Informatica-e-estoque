@@ -18,17 +18,17 @@
     <div class="form-grid">
       <div>
         <%= form.label :nome, "Nome Completo", class: "form-label" %>
-        <%= form.text_field :nome, class: "form-input", placeholder: "Ex: Ana Paula Costa", required: true %>
+        <%= form.text_field :nome, class: "form-input", placeholder: "Ex: Ana Paula Costa", required: true, pattern: ".*\\S+.*", title: "O nome não pode conter apenas espaços"%>
       </div>
 
       <div>
         <%= form.label :cpf, "CPF (Apenas números)", class: "form-label" %>
-        <%= form.text_field :cpf, class: "form-input", placeholder: "Ex: 12345678901", required: true, maxlength: 11 %>
+        <%= form.text_field :cpf, class: "form-input", placeholder: "Ex: 12345678901", required: true, maxlength: 11, pattern: ".*\\S+.*", title: "O CPF não pode estar vazio" %>
       </div>
 
       <div>
         <%= form.label :telefone, "Telefone / WhatsApp (Apenas números)", class: "form-label" %>
-        <%= form.text_field :telefone, class: "form-input", placeholder: "Ex: 71988887777", required: true, maxlength: 11 %>
+        <%= form.text_field :telefone, class: "form-input", placeholder: "Ex: 71988887777", required: true, maxlength: 11, pattern: ".*\\S+.*", title: "O telefone não pode estar vazio" %>
       </div>
 
       <div>
