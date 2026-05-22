@@ -46,9 +46,5 @@
         <span class="detail-value" style="color: #059669;"><%= number_to_currency(@item.preco_venda, unit: "R$ ", separator: ",", delimiter: ".") %></span>
       </div>
     </div>
-
-    <div style="margin-top: 20px; text-align: right;">
-      <%= button_to "Excluir este Produto", @item, method: :delete, data: { turbo_confirm: "Tem certeza que deseja apagar este produto do estoque?" }, class: "btn-secondary", style: "color: #ef4444; border-color: #fca5a5;" %>
-    </div>
   </div>
 </div>
