@@ -86,9 +86,10 @@
           <tr>
             <td><strong>Dados da Empresa</strong></td>
             <td style="text-align: center;"><label class="toggle-switch"><%= form.check_box :visualizar_empresa, data: { permissions_target: "checkbox", action: "change->permissions#checkMaster" } %><span class="toggle-slider"></span></label></td>
-            <td style="text-align: center; color: #9ca3af;">-</td>
+            <td style="text-align: center;"><label class="toggle-switch"><%= form.check_box :criar_empresa, data: { permissions_target: "checkbox", action: "change->permissions#checkMaster" } %><span class="toggle-slider"></span></label></td>
             <td style="text-align: center;"><label class="toggle-switch"><%= form.check_box :editar_empresa, data: { permissions_target: "checkbox", action: "change->permissions#checkMaster" } %><span class="toggle-slider"></span></label></td>
-            <td style="text-align: center; color: #9ca3af;">-</td>
+            <td style="text-align: center;"><label class="toggle-switch"><%= form.check_box :excluir_empresa, data: { permissions_target: "checkbox", action: "change->permissions#checkMaster" } %><span class="toggle-slider"></span></label></td>
+            
           </tr>
         </tbody>
       </table>

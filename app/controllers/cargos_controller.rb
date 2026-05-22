@@ -103,7 +103,7 @@ class CargosController < ApplicationController
         :visualizar_fornecedores, :criar_fornecedores, :editar_fornecedores, :excluir_fornecedores,
         :visualizar_funcionarios, :criar_funcionarios, :editar_funcionarios, :excluir_funcionarios,
         :visualizar_cargos, :criar_cargos, :editar_cargos, :excluir_cargos,
-        :visualizar_empresa, :editar_empresa
+        :visualizar_empresa, :criar_empresa, :editar_empresa, :excluir_empresa
       )
     end
 end
