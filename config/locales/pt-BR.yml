@@ -3,3 +3,9 @@ pt-BR:
     errors:
       messages:
         blank: "não pode ficar em branco"
+        record_invalid: "A validação falhou: %{errors}"
+        taken: "já está em uso"
+        too_short: "é muito curto (mínimo: %{count} caracteres)"
+        too_long: "é muito longo (máximo: %{count} caracteres)"
+        wrong_length: "não tem o tamanho correto (deve ter %{count} caracteres)"
+        invalid: "não é válido"

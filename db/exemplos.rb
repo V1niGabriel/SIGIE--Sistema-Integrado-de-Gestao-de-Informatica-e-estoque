@@ -89,11 +89,11 @@ puts "\n=== Fornecedores ==="
 # =============================================================================
 
 forns = {
-  tech:    Fornecedor.find_or_create_by!(cnpj: "12345678000190") { |f| f.nome = "Distribuidora Tech";        f.telefone = "11988887777"; f.email = "contato@distribuidoratech.com.br" },
-  atac:    Fornecedor.find_or_create_by!(cnpj: "98765432000110") { |f| f.nome = "Atacadão da Informática";   f.telefone = "11977776666"; f.email = "vendas@atacadaoinfo.com.br" },
-  mega:    Fornecedor.find_or_create_by!(cnpj: "55666777000133") { |f| f.nome = "MegaComp Distribuidora";    f.telefone = "11966665555"; f.email = "pedidos@megacomp.com.br" },
-  prime:   Fornecedor.find_or_create_by!(cnpj: "33444555000177") { |f| f.nome = "Prime Tecnologia";          f.telefone = "11955554444"; f.email = "comercial@primetech.com.br" },
-  global:  Fornecedor.find_or_create_by!(cnpj: "77888999000144") { |f| f.nome = "Global TI Distribuidora";  f.telefone = "11944443333"; f.email = "vendas@globalti.com.br" },
+  tech:    Fornecedor.find_or_create_by!(cnpj: "12345678000195") { |f| f.nome = "Distribuidora Tech";        f.telefone = "11988887777"; f.email = "contato@distribuidoratech.com.br" },
+  atac:    Fornecedor.find_or_create_by!(cnpj: "98765432000198") { |f| f.nome = "Atacadão da Informática";   f.telefone = "11977776666"; f.email = "vendas@atacadaoinfo.com.br" },
+  mega:    Fornecedor.find_or_create_by!(cnpj: "55666777000181") { |f| f.nome = "MegaComp Distribuidora";    f.telefone = "11966665555"; f.email = "pedidos@megacomp.com.br" },
+  prime:   Fornecedor.find_or_create_by!(cnpj: "33444555000181") { |f| f.nome = "Prime Tecnologia";          f.telefone = "11955554444"; f.email = "comercial@primetech.com.br" },
+  global:  Fornecedor.find_or_create_by!(cnpj: "77888999000181") { |f| f.nome = "Global TI Distribuidora";  f.telefone = "11944443333"; f.email = "vendas@globalti.com.br" },
 }
 puts "  ✓ #{forns.size} fornecedores"
 
