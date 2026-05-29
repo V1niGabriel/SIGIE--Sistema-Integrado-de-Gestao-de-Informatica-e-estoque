@@ -17,7 +17,7 @@ Rails.application.routes.draw do
   # 2 RECURSOS DO SISTEMA (scaffolds)
   #get "sessions/new"
   resources :movimentacao_estoques
-  resources :compras
+  resources :compras, except: [:edit, :update]
   resources :itens
   resources :fornecedores
   resources :fabricantes

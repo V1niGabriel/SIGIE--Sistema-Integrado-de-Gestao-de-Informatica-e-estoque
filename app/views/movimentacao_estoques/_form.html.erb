@@ -15,7 +15,11 @@
     <div>
       <%= form.label :item_id, "Produto", class: "form-label" %>
       <div class="searchable-select" data-controller="searchable-select">
-        <%= form.hidden_field :item_id, data: { searchable_select_target: "hiddenInput" } %>
+        <%= form.hidden_field :item_id, data: {
+              searchable_select_target: "hiddenInput",
+              movimentacao_ajuste_target: "itemId",
+              action: "change->movimentacao-ajuste#onItemChange"
+            } %>
         <input type="text"
                class="form-input"
                placeholder="Digite para buscar um produto..."
@@ -28,6 +32,8 @@
             <li data-searchable-select-target="option"
                 data-value="<%= i.id %>"
                 data-text="<%= i.descricao.downcase %>"
+                data-label="<%= i.descricao %>"
+                data-estoque="<%= i.quantidade_estoque %>"
                 data-action="click->searchable-select#select">
               <%= i.descricao %>
               <span style="color: #9ca3af; font-size: 0.8rem; margin-left: 8px;"><%= i.quantidade_estoque %> em estoque</span>
@@ -47,7 +53,10 @@
 
     <div>
       <%= form.label :quantidade, "Quantidade", class: "form-label" %>
-      <%= form.number_field :quantidade, min: 1, class: "form-input", required: true %>
+      <%= form.number_field :quantidade, min: 1, class: "form-input", required: true,
+            data: { movimentacao_ajuste_target: "quantidade" } %>
+      <p style="font-size: 0.8rem; color: #6b7280; margin-top: 4px; min-height: 1.2em;"
+         data-movimentacao-ajuste-target="estoqueInfo"></p>
     </div>
 
     <div>
@@ -63,7 +72,7 @@
   <div class="form-grid full" style="margin-top: 16px;">
     <div>
       <%= form.label :motivo, "Motivo / Observação", class: "form-label" %>
-      <%= form.text_area :motivo, class: "form-input", rows: 3,
+      <%= form.text_area :motivo, class: "form-input", rows: 3, required: true,
             placeholder: "Ex: Ajuste de inventário, produto danificado, devolução..." %>
     </div>
   </div>

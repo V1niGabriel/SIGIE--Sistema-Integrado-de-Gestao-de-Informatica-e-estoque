@@ -33,7 +33,8 @@
 
       <div>
         <%= form.label :data_admissao, "Data de Admissão", class: "form-label" %>
-        <%= form.date_field :data_admissao, class: "form-input", required: true %>
+        <%= form.date_field :data_admissao, class: "form-input", readonly: true,
+              style: "background-color: #f3f4f6; color: #6b7280; cursor: not-allowed;" %>
       </div>
     </div>
 

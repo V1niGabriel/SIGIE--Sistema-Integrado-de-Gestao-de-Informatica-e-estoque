@@ -11,4 +11,5 @@ class MovimentacaoEstoque < ApplicationRecord
 
   validates :quantidade, :tipo, :data, presence: true
   validates :quantidade, numericality: { greater_than: 0 }
+  validates :motivo, presence: true
 end

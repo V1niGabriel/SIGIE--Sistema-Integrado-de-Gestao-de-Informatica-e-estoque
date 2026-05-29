@@ -35,17 +35,12 @@ export default class extends Controller {
   // Quando clica em um item da lista
   select(event) {
     const el = event.currentTarget
-    
-    // 1. Atualiza o input escondido com o ID real (que vai pro banco de dados)
+
     this.hiddenInputTarget.value = el.dataset.value
-    
-    // 2. Atualiza o campo de texto visual com o nome do cliente escolhido
-    this.searchInputTarget.value = el.innerText
-    
-    // 3. Esconde a lista flutuante
+    this.hiddenInputTarget.dataset.estoque = el.dataset.estoque ?? ""
+    this.searchInputTarget.value = el.dataset.label
     this.listTarget.style.display = "none"
 
-    // 4. Grita para o sistema que o valor mudou (Isso acorda o venda_controller para liberar o botão de orçamento!)
     this.hiddenInputTarget.dispatchEvent(new Event("change", { bubbles: true }))
   }
 }

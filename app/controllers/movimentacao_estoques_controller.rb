@@ -59,6 +59,10 @@ class MovimentacaoEstoquesController < ApplicationController
     if @movimentacao_estoque.entrada_avulsa?
       item.increment!(:quantidade_estoque, qty)
     else
+      if item.quantidade_estoque < qty
+        @movimentacao_estoque.errors.add(:quantidade, "não pode ser maior que o estoque disponível (#{item.quantidade_estoque})")
+        raise ActiveRecord::RecordInvalid, @movimentacao_estoque
+      end
       item.decrement!(:quantidade_estoque, qty)
     end
     true

@@ -20,7 +20,7 @@ class FuncionariosController < ApplicationController
 
   # GET /funcionarios/new
   def new
-    @funcionario = Funcionario.new
+    @funcionario = Funcionario.new(data_admissao: Date.today)
   end
 
   # GET /funcionarios/1/edit

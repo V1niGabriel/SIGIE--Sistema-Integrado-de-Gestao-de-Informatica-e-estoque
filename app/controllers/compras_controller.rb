@@ -1,12 +1,11 @@
 class ComprasController < ApplicationController
   before_action :authenticate_funcionario!
-  before_action :set_compra, only: %i[ show edit update destroy ]
-  before_action :load_collections, only: %i[ new edit create update ]
+  before_action :set_compra, only: %i[ show destroy ]
+  before_action :load_collections, only: %i[ new create ]
 
   # Bloqueia a página de listagem se não puder visualizar
   before_action -> { verificar_permissao(:visualizar_compras) }, only: [:index, :show]
   before_action -> { verificar_permissao(:criar_compras) },     only: [:new, :create]
-  before_action -> { verificar_permissao(:editar_compras) },    only: [:edit, :update]
   before_action -> { verificar_permissao(:excluir_compras) },   only: [:destroy]
 
   def index
@@ -23,9 +22,6 @@ class ComprasController < ApplicationController
     @compra.itens_compra.build
   end
 
-  def edit
-  end
-
   def create
     @compra = Compra.new(compra_params)
     @compra.valor_total = calcular_total(@compra.itens_compra)
@@ -40,24 +36,6 @@ class ComprasController < ApplicationController
       redirect_to @compra, notice: "Compra registrada com sucesso."
     else
       render :new, status: :unprocessable_entity
-    end
-  end
-
-  def update
-    old_qtds = @compra.itens_compra.each_with_object({}) { |ic, h| h[ic.item_id] = ic.quantidade }
-
-    updated = ApplicationRecord.transaction do
-      @compra.assign_attributes(compra_params)
-      @compra.valor_total = calcular_total(@compra.itens_compra.reject(&:marked_for_destruction?))
-      @compra.save! && registrar_movimentacoes_correcao(old_qtds)
-    rescue ActiveRecord::RecordInvalid
-      false
-    end
-
-    if updated
-      redirect_to @compra, notice: "Compra atualizada com sucesso.", status: :see_other
-    else
-      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -108,27 +86,4 @@ class ComprasController < ApplicationController
     true
   end
 
-  def registrar_movimentacoes_correcao(old_qtds)
-    new_qtds = @compra.itens_compra.reload.each_with_object({}) { |ic, h| h[ic.item_id] = ic.quantidade }
-
-    (old_qtds.keys | new_qtds.keys).each do |item_id|
-      diff = (new_qtds[item_id] || 0) - (old_qtds[item_id] || 0)
-      next if diff == 0
-
-      item = Item.find(item_id)
-      tipo = diff > 0 ? :entrada : :saida
-
-      MovimentacaoEstoque.create!(
-        item_id:        item_id,
-        compra_id:      @compra.id,
-        funcionario_id: current_funcionario.id,
-        quantidade:     diff.abs,
-        tipo:           tipo,
-        motivo:         "correção dos itens da compra",
-        data:           Time.current
-      )
-      diff > 0 ? item.increment!(:quantidade_estoque, diff) : item.decrement!(:quantidade_estoque, diff.abs)
-    end
-    true
-  end
 end
